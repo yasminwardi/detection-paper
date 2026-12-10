@@ -20,8 +20,3 @@ Red `\todo{...}` marks in the text are open points.
 
 `latexmk -pdf main.tex`, or Ctrl+Alt+B in VS Code with the LaTeX Workshop extension.
 
-## Workflow (ping-pong)
-
-1. Yasmine pushes a draft to `main`.
-2. Slava creates his own branch, corrects, and opens a pull request.
-3. Yasmine reviews the corrections, merges, and writes the next part.
