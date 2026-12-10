@@ -1,0 +1,71 @@
+% Section 2 -- Experimental (Figs. 1 and 3 of draft 0). Draft 1 (Yasmine), 10 Dec 2026, for review by Slava.
+% Red \todo{...} marks = facts I could not find in the project files; please confirm or correct.
+% Style follows Makogon et al., Corros. Sci. 256 (2025) 113184.
+% The \todo command and the array package are defined in main.tex.
+
+\section{Experimental}
+\label{sec:experimental}
+
+\subsection{Materials and electrolytes}
+
+The 316L stainless steel (SS) plates were supplied by Aperam (France) and had the composition and microstructure reported previously~\cite{makogon2025}. Specimens were cut from the plates, ground successively with 320, 400, 600 and 1200 grit SiC paper under water cooling, and polished with a 1~$\mu$m diamond suspension to a mirror finish. They were then cleaned with ethanol and deionised water and dried under a gentle Ar flow. NaCl electrolytes (analytical grade) were prepared with ultrapure water (18~M$\Omega$\,cm) \todo{confirm for these recordings}. The concentrations used for each recording are listed in Table~\ref{tab:recordings}. No particles were added to the electrolyte, except in one recording in which 1~$\mu$m sulfate-functionalised polystyrene beads were dispersed as tracers \todo{supplier, bead concentration}.
+
+\subsection{Opto-electrochemical set-up}
+
+The set-up is shown in Fig.~\ref{fig:setup}. The polished plate formed the bottom of a cylindrical electrochemical cell and served as the working electrode (WE), with about 50~mm$^2$ exposed to the electrolyte. A Pt mesh was used as the counter electrode (CE) and a leakless Ag/AgCl electrode (3.4~M KCl) as the reference electrode (RE). The potential was controlled with a CHI potentiostat \todo{model for each recording: CHI760C for the 1.0~M recording}. All potentials are given versus this reference.
+
+Pits were generated potentiostatically. A cathodic step at $-0.4$~V for 30~s first reduced the native surface film, which improves the reproducibility of pit generation~\cite{makogon2025}, and a step at $+1.6$~V then initiated and propagated the pits~\cite{elouardi_fd} \todo{confirm that the same programme was used for the 30~mM and tracer recordings, and the duration of the $+1.6$~V step}. At this potential, pits form within seconds~\cite{makogon2025} and keep growing while releasing particles into the electrolyte (Fig.~\ref{fig:setup}, close-up).
+
+The surface was imaged by reflective microscopy~\cite{shkirskiy2023}, with illumination and collection through the same objective, as described previously~\cite{godeffroy2023,makogon2024}. An Olympus microscope was fitted with a $\times$10 water-immersion objective (LUMPlanFLN W, numerical aperture 0.30, working distance about 3.5~mm), immersed in the electrolyte. The light of a halogen lamp, filtered at 490~nm (bandwidth 20~nm), was directed onto the sample by a beam splitter, and the reflected light was recorded with an SVCam exo541MU3 CMOS camera (4496~$\times$~4504 pixels, 12-bit). Before each experiment, the planarity of the surface was adjusted with a $\times$10 Mirau interference objective by minimising the interference fringes over the field. The objective was focused on the metal surface, which defines the focal plane used throughout this work.
+
+\subsection{Image acquisition and recordings}
+
+Images were stored as 16-bit TIFF files holding the 12-bit camera values. At full resolution the pixel size is 0.240~$\mu$m; with twofold binning in both directions, used to raise the acquisition rate, it is 0.48~$\mu$m. Every frame was saved with its acquisition time, and these times, rather than the nominal rate, were used for all speeds, since the actual intervals vary within a recording. Reflected intensities were analysed as relative changes in camera counts, without calibration to absolute reflectance.
+
+The recordings used in this work are summarised in Table~\ref{tab:recordings}. The 30~mM NaCl recording, without added particles, was used to develop the detection pipeline and to build the human reference tracks; its last 15~s (75 frames) were cropped to a $288\times288~\mu$m$^2$ field centred on an active pit. The recording with tracer beads served as an independent test. The recording in 1.0~M NaCl was published previously for two-dimensional tracking~\cite{elouardi_fd} and is reanalysed here. Ten recordings in 50~mM NaCl, in time windows without visible particles, were used only as backgrounds for synthetic movies. The frames of every recording were registered to correct the stage drift before analysis.
+
+\begin{table}[ht]
+\centering
+\caption{Recordings analysed in this work. All were acquired with the set-up of Fig.~\ref{fig:setup}.}
+\label{tab:recordings}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{3.6cm}}
+\hline
+Recording & Electrolyte & Pixel size ($\mu$m) & Frame rate & Use \\
+\hline
+Defocus scan & \todo{NaCl conc.} & 0.240 & 21 still images & Height calibration (Fig.~2) \\
+Development & 30~mM NaCl, $+1.6$~V & 0.48 & nominal 5~Hz (0.16--0.33~s intervals) & Pipeline development, human reference tracks (Fig.~4) \\
+Tracer test & \todo{1.0~M?} NaCl, 1~$\mu$m PS beads & 0.24, averaged to 0.48 & nominal 10~Hz (0.07--0.13~s intervals) & Independent test (Fig.~4) \\
+Backgrounds & 50~mM NaCl, $+1.3$ to $+1.8$~V & 0.48 & resampled to 10~Hz & Backgrounds of synthetic movies \\
+Sample~2~\cite{elouardi_fd} & 1.0~M NaCl, $+1.6$~V & 0.48 & 10~Hz, 50~ms exposure & Height trajectories (Fig.~5) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Height convention}
+
+Throughout this work, the height $z$ of a particle is its distance above the focal plane, which coincides with the metal surface during the corrosion recordings. Thus $z = 0$ at the surface and $z$ increases into the electrolyte (Fig.~\ref{fig:setup}). Lateral positions $x$ and $y$ are measured in the image plane.
+
+\subsection{Defocus calibration images}
+
+The relation between the image of a particle and its distance from the focal plane was measured on particles resting on the metal surface \todo{origin of these particles: corrosion products deposited after polarisation?}. The objective was first focused on the surface and then moved toward the sample with the manual focus control in nominal steps of 5~$\mu$m. At each step a full-resolution image (0.240~$\mu$m per pixel) was recorded, giving 21 planes from 25~$\mu$m on one side of focus to 75~$\mu$m on the other. Because the particles rest on the metal, moving the objective toward the sample places the focal plane below them, at a distance $z_\mathrm{defocus}$; the planes with $z_\mathrm{defocus} = 0$--50~$\mu$m were used for the calibration. The reference plane $z_\mathrm{defocus} = 0$ was chosen as the sharpest image, and all planes were registered to it before analysis. Each particle image is described by two quantities: the central contrast $C = 1 - I/B$, where $I$ is the mean intensity of the $3\times3$ pixels at the particle centre and $B$ the local background at the same point, and the half-maximum radius $r_{1/2}$ of the ring-averaged contrast profile \todo{calibration figure}.
+
+\subsection{Optical model of the calibration and flight geometries}
+
+A calibration recorded on resting particles applies to particles in flight only if the two optical situations give the same images. In the calibration, the focal plane lies a distance $z_\mathrm{defocus}$ below a resting particle. In the corrosion experiment, the focal plane stays on the metal and the particle is at a height $z$ above it, so that the light crosses the particle twice, on its way to the metal and after reflection (Fig.~\ref{fig:model}a). Summed over the illumination cone, the shadows of the particle form a centred blur in the focal plane, of half-width about $d/2 + \mathrm{distance}\times\tan\theta$ in both geometries, where $d$ is the particle diameter and $\theta$ the half-angle of the cone.
+
+The two geometries were compared with a scalar wave-optics model at 490~nm for the $\times$10 objective (numerical aperture 0.30) in water. Each particle is represented as a thin disk of effective diameter $d$ and effective amplitude opacity $\alpha$ (transmission $1-\alpha$), crossed twice by the light, and the illumination is a filled cone of half-angle $\theta = 9^\circ$ in the electrolyte. The model was first fitted to the calibration: the illumination aperture, $\sigma = 0.70$~NA, and a focus offset, $z_0 = 1.75~\mu$m, were fitted on 72 resolved, isolated particles, and $d$ and $\alpha$ were read for each particle from its in-focus image. With nothing further adjusted, the model then predicted the images in the flight geometry. For the medians of 985 isolated particles, the predicted $C$ and $r_{1/2}$ change very little between the two geometries (Fig.~\ref{fig:model}b), which supports the direct use of the calibration curves for particles in flight. The model neglects the thickness of the particles and vector effects of the light \todo{check list of model limits with Slava}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_setup.pdf}
+\caption{Schematic of the experiment (not to scale). A 316L stainless steel working electrode (WE) in NaCl electrolyte is held potentiostatically at $+1.6$~V vs Ag/AgCl in a three-electrode cell (RE, reference electrode; CE, counter electrode), which generates active pits. The surface is observed in reflected light: halogen illumination passes through a 490~nm filter and is directed by a beam splitter through a $\times$10 water-immersion objective focused on the metal surface, and the reflected light is recorded by a CMOS camera at up to 10~Hz. Close-up (cross-section): particles are ejected from an active pit into the electrolyte. The focal plane (dashed blue line) coincides with the metal surface and defines the height $z = 0$, with $+z$ pointing into the electrolyte. The particle paths in $x$, $y$ and $z$ (dashed black arrows ending in question marks) are not known a priori and must be reconstructed from the image sequence; particles above the focal plane are drawn blurred to indicate defocus.}
+\label{fig:setup}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_optical_model.pdf}
+\caption{One wave-optics model describes the calibration and the flight images. (a) Calibration (top): the particle rests on the 316L stainless steel surface and the nominal focal plane lies $z_\mathrm{defocus}$ below the metal surface. Flight (bottom): the focal plane is on the metal surface and the particle is at height $z$. Not to scale; the drawn particle-to-focal-plane distance is the same in both scenes. The illumination is a filled cone of half-angle $\theta = 9^\circ$ in the electrolyte; one direction, at the edge of the cone, is drawn: incoming light (blue), light reflected by the metal (yellow), the shadow cast on the way down (dark blue), reflected by the metal, and the shadow cast on the way back up (brown). Summed over the cone, the shadows form a centred blur in the focal plane (gray bar) of half-width $\approx d/2 + \mathrm{distance}\cdot\tan\theta$, equal in calibration and flight at equal distance; dashed lines trace the drawn shadows back to the focal plane. In the model, the particle (gray outline) is a thin disk of effective diameter $d$ and effective amplitude opacity $\alpha$ (transmission $1-\alpha$), crossed twice by the light. The model is fitted to the calibration (curved arrows): the illumination aperture $\sigma = 0.70$~NA and the focus offset $z_0 = 1.75~\mu$m are fitted on 72 resolved, isolated particles, and $d$ and $\alpha$ are read for each particle from its in-focus image. With nothing further adjusted, the model then predicts the flight images. (b) Central contrast $C = 1 - I/B$ (top) and half-maximum radius $r_{1/2}$ (bottom) against the distance between the particle and the focal plane ($z_\mathrm{defocus}$ in calibration, $z$ in flight), by size class: circles, measured calibration medians \todo{calibration figure}; solid lines, model in the calibration geometry; dashed lines, model in the flight geometry (medians of 985 isolated particles, sampled at the measured planes). Curves and circles are shown up to the usable height of each size class ($<1~\mu$m, 10~$\mu$m; 1--2~$\mu$m, 35~$\mu$m; 2--3~$\mu$m, 45~$\mu$m; 3--5~$\mu$m, 50~$\mu$m).}
+\label{fig:model}
+\end{figure}

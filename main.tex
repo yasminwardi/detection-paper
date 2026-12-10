@@ -1,0 +1,55 @@
+% Manuscript for Corrosion Science (Elsevier, elsarticle class).
+% Compile: latexmk -pdf main.tex   (VS Code + LaTeX Workshop: Ctrl+Alt+B)
+% Red \todo{...} marks open points for the next round of corrections.
+
+\documentclass[preprint,12pt]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+
+\journal{Corrosion Science}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Three-dimensional trajectories of particles ejected from corrosion pits, reconstructed from reflected-light images}
+
+\author[itodys]{Yasmine El Ouardi}
+\author[itodys]{\todo{co-authors}}
+\author[itodys]{Viacheslav Shkirskiy\corref{cor1}}
+\ead{viacheslav.shkirskiy@cnrs.fr}
+\cortext[cor1]{Corresponding author}
+
+\affiliation[itodys]{organization={Universit\'e Paris Cit\'e, ITODYS, CNRS},
+            addressline={15 Rue Jean Antoine de Ba\"if},
+            postcode={75013},
+            city={Paris},
+            country={France}}
+
+\begin{abstract}
+\todo{Abstract to be written once the Results are drafted.}
+\end{abstract}
+
+\begin{keyword}
+pitting corrosion \sep stainless steel \sep reflective microscopy \sep particle tracking \sep defocus \sep machine learning
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/experimental}
+\input{sections/results}
+\input{sections/conclusion}
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
