@@ -9,5 +9,3 @@
 *.synctex.gz
 *.toc
 *.spl
-# Keep the compiled main.pdf out of git; it is rebuilt from the sources
-main.pdf
