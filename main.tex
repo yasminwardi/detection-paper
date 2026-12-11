@@ -13,6 +13,13 @@
 \usepackage[hidelinks]{hyperref}
 
 \newcommand{\todo}[1]{\textcolor{red}{[#1]}}
+\newcommand{\slava}[1]{\textcolor{blue}{[SL: #1]}}
+% --- Track changes by Slava: \slavaadd{} = added (yellow), \slavadel{} = removed (red, struck through).
+% To accept all changes: \renewcommand{\slavaadd}[1]{#1} \renewcommand{\slavadel}[1]{}
+\usepackage{soul}
+\DeclareRobustCommand{\slavaadd}[1]{{\sethlcolor{yellow}\hl{#1}}}
+\DeclareRobustCommand{\slavadel}[1]{{\color{red}\setstcolor{red}\st{#1}}}
+\pdfstringdefDisableCommands{\def\slavaadd#1{#1}\def\slavadel#1{}}
 
 \journal{Corrosion Science}
 
@@ -20,7 +27,7 @@
 
 \begin{frontmatter}
 
-\title{Three-dimensional trajectories of particles ejected from corrosion pits, reconstructed from reflected-light images}
+\title{Three-dimensional trajectories of particles ejected from corrosion pits\slavadel{, reconstructed from reflected-light images}}
 
 \author[itodys]{Yasmine El Ouardi}
 \author[itodys]{\todo{co-authors}}
@@ -39,7 +46,7 @@
 \end{abstract}
 
 \begin{keyword}
-pitting corrosion \sep stainless steel \sep reflective microscopy \sep particle tracking \sep defocus \sep machine learning
+\slavaadd{3D particle tracking,} pitting corrosion \sep stainless steel \sep reflective microscopy \sep \slavadel{particle tracking, defocus, machine learning} \slavaadd{computer vision}
 \end{keyword}
 
 \end{frontmatter}
